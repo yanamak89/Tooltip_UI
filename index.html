@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+       <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Tooltip UI (HTML+CSS)</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <header class="site_header">
+            <nav class="nav" aria-label="Main navigation">
+                <ul class="nav_list">
+                    <li class="nav_item">
+                        <a class="nav_link" href="#" aria-describedby="tip_home">
+                            <span class="nav_icon" aria-hidden="true">🏠</span>
+                            <span class="nav_text">Main</span>
+                        </a>
+                        <span class="tooltip tooltip_fade_slide" role="tooltip" id="tip_home">
+                            Navigate to Main page
+                        </span>
+                    </li>
+
+                    <li class="nav_item">
+                        <a class="nav_link" href="#" aria-describedby="tip-serveces">
+                            <span class="nav_icon" aria-hidden="true">🛠️</span>
+                            <span class="nav_text">Services</span>
+                        </a>
+                        <span class="tooltip tooltip_fade_slide" role="tooltip" id="tip-serveces">
+                            Check list of the services
+                        </span>
+                    </li>
+
+                    <li class="nav_item">
+                        <a class="nav_link" href="#" aria-hidden="true">
+                            <span class="nav_icon" aria-hidden="true">📝</span>
+                            <span class="nav_text">Blog</span>
+                        </a>
+                        <span class="tooltip tooltip_fade" role="tooltip" id="tip-blog">
+                            Posts, news and tips
+                        </span>
+                    </li>
+
+                    <!-- Приклад з анімацією scale-in -->
+                    <li class="nav_item">
+                        <a class="nav_link" href="#" aria-describedby="tip-contact">
+                            <span class="nav_icon" aria-hidden="true">✉️</span>
+                            <span class="nav_text">Contacts</span>
+                        </a>
+                        <span class="tooltip tooltip_scale" role="tooltip" id="tip-contact">
+                            Contact with us
+                        </span>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="content">
+            <h1 class="content_title">Tooltip UI - only HTML and CSS</h1>
+            <p class="content_lead">
+                Hover the cursor or move the keyboard to the menu items to see the hints.
+            </p>
+        </main>
+    </body>
+</html>

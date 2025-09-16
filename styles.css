@@ -1,0 +1,218 @@
+/* ========== Токени ========== */
+:root{
+  --bg: #0b1220;
+  --card: #0f172a;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --ring: #93c5fd;
+  --shadow: 0 10px 30px rgb(2 6 23 / 40%);
+
+  --radius: 14px;
+  --gap: clamp(10px, 2vw, 16px);
+  --nav-pad: clamp(10px, 2.2vw, 14px);
+  --tooltip-pad: 10px 12px;
+  --tooltip-y: -6px; /* зсув підказки над елементом */
+  --z-tooltip: 20;
+}
+
+/* Reset/base */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 800px at 10% 0%, #0b1020 0%, #070b16 40%, #050811 100%) fixed;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Підтримка зменшення руху */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ========== Навігація ========== */
+.site_header {
+    position: sticky;
+    top: 0;
+    padding: clamp(40px, 6vw, 70px);    
+    backdrop-filter: blur(8px);
+}
+
+.nav {
+    max-width: 980px;
+    margin: clamp(40px, 6vw, 70px) auto 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.nav_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    padding: var(--nav-pad);
+    list-style: none;
+}
+
+.nav_item {
+    position: relative; /* якір для tooltip */
+    justify-content: space-between;
+}
+
+.nav_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: calc(var(--radius) - 6px);
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color .2s, background-color .2s, transform .2s;
+}
+
+.nav_link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav_link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ring);
+}
+
+.nav_icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.nav_text {
+    font-weight: 500;
+}
+
+/* ========== Tooltip (база) ========== */
+.tooltip{
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 4px); /* над лінком */
+    top: auto;
+
+    transform: translate(-50%, 0);
+    z-index: var(--z-tooltip);
+
+    padding: var(--tooltip-pad);
+    border-radius: 10px;
+    background: #0b1220;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    line-height: 1.25;
+    white-space: nowrap;
+
+    /* приховано за замовчуванням */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s step-end;
+}
+
+/* Стрілочка */
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    bottom: auto;
+    translate: -50% 0 rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background: #0b1220;
+    border-left: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.tooltip.tooltip_bottom{ 
+    top: calc(100% + 6px); 
+    bottom: auto; 
+}
+
+.tooltip.tooltip_bottom::after{
+  top: -5px; 
+  bottom: auto;
+  transform: translate(-50%, 0) rotate(225deg);
+}
+
+/* Показувати при hover І фокусі клавіатурою */
+.nav_item:hover > .tooltip,
+.nav_item:focus-within > .tooltip {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear;
+}
+
+/* ========== Варіанти анімацій ========== */
+/* 1) Fade */
+.tooltip_fade {
+    transform: translate(-50%, 0);
+}
+
+.nav_item:hover > .tooltip_fade,
+.nav_item:focus-within > .tooltip_fade {
+    transform: translate(-50%, var(--tooltip-y));
+}
+
+/* 2) Fade + Slide (за замовчуванням прикладу) */
+.tooltip_fade_slide {
+    transform: translate(-50%, 6px); /* трохи нижче до появи */
+} 
+.nav_item:hover > .tooltip_fade_slide,
+.nav_item:focus-within > .tooltip_fade_slide {
+    transform: translate(-50%, calc(var(--tooltip-y)));
+}
+
+/* 3) Scale-in */
+.tooltip_scale {
+    transform: translate(-50%, 6px) scale(.96);
+    transform-origin: 50% 100%;
+}
+.nav_item:hover > .tooltip_scale, 
+.nav_item:focus-within > .tooltip_scale {
+    transform: translate(-50%, calc(var(--tooltip-y))) scale(1);
+}
+
+/* ========== Контент ========== */
+.content {
+    max-width: 980px;
+    margin: clamp(20px, 6vw, 60px) auto;
+    padding: 0 clamp(12px, 3vw, 20px);
+}
+
+.content_title{
+  margin: 0 0 10px;
+  font-size: clamp(24px, 4vw, 40px);
+}
+.content__lead{
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.content__hint code{
+  background: rgba(255,255,255,0.08);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
